@@ -245,6 +245,7 @@
     card: document.getElementById("journey-card"),
     statYears: document.getElementById("j-stat-years"),
     statPlaces: document.getElementById("j-stat-places"),
+    statRole: document.getElementById("j-stat-role"),
     statSummer: document.getElementById("j-stat-summer"),
     statStep: document.getElementById("j-stat-step"),
     progressFill: document.getElementById("journey-progress-fill")
@@ -274,14 +275,6 @@
     let timer = 0;
     let cameraX = 0;
     let drag = null;
-
-    function placesCountThrough(idx) {
-      const seen = new Set();
-      stages.slice(0, idx + 1).forEach(function (st) {
-        st.places.forEach(function (pl) { seen.add(pl); });
-      });
-      return seen.size;
-    }
 
     function artMarkup(kind) {
       const wrap = function (inner) {
@@ -395,9 +388,10 @@
       centerCamera(jIndex);
 
       // Update stats
-      if (jEls.statYears) jEls.statYears.textContent = String(s.yearsSince);
-      if (jEls.statPlaces) jEls.statPlaces.textContent = String(placesCountThrough(jIndex));
-      if (jEls.statSummer) jEls.statSummer.textContent = s.summer ? s.summer + "+" : "0";
+      if (jEls.statYears) jEls.statYears.textContent = s.yearsSince ? String(s.yearsSince) : "Student";
+      if (jEls.statPlaces) jEls.statPlaces.textContent = s.short;
+      if (jEls.statRole) jEls.statRole.textContent = s.title;
+      if (jEls.statSummer) jEls.statSummer.textContent = s.summer ? "800+" : "—";
       if (jEls.statStep) jEls.statStep.textContent = String(jIndex + 1).padStart(2, "0") + " / " + String(stages.length).padStart(2, "0");
       if (jEls.progressFill) jEls.progressFill.style.width = (((jIndex + 1) / stages.length) * 100) + "%";
       if (jEls.skip) jEls.skip.value = String(jIndex);
