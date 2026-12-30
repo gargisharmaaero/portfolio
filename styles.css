@@ -1927,6 +1927,10 @@ button {
     display: inline-flex;
   }
 
+  .top-nav > div:last-child {
+    margin-left: auto;
+  }
+
   .top-cta {
     display: none;
   }
