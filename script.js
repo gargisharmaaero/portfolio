@@ -132,26 +132,39 @@
     },
     {
       id: "faculty",
-      short: "Faculty",
+      short: "Faculty (Mechanical Engineering)",
       years: "2015–2018",
-      title: "Assistant Professor years",
+      title: "Faculty (Mechanical Engineering)",
       summary: "From 2015 she taught mechanical engineering, CAD, 3D printing, and engineering design in university classrooms.",
       details: [
         "Assistant Professor, Axis Institute of Technology and Management, Kanpur, Aug 2015 – Jan 2017.",
         "Professor of Mechanical Engineering, Pratap University, Jaipur, Jan – June 2017.",
-        "Assistant Professor, CMR University, Bengaluru, 2017–2018 — built the first project-based CAED course and exhibition.",
-        "Guest faculty for AutoCAD and 3D printing at MSME-TC, New Delhi, June – July 2018."
+        "Assistant Professor, CMR University, Bengaluru, 2017–2018 — built the first project-based CAED course and exhibition."
       ],
       art: "faculty",
-      places: ["Axis Institute", "Pratap University", "CMR University", "MSME-TC"],
+      places: ["Axis Institute", "Pratap University", "CMR University"],
+      yearsSince: 3,
+      summer: 0
+    },
+    {
+      id: "msme",
+      short: "Rapid Prototyping Instructor (MSME, Delhi)",
+      years: "2018",
+      title: "Rapid Prototyping Instructor (MSME, Delhi)",
+      summary: "Guest faculty for AutoCAD and 3D printing at MSME-TC, New Delhi.",
+      details: [
+        "Guest faculty for AutoCAD and 3D printing at MSME-TC, New Delhi, June – July 2018."
+      ],
+      art: "msme",
+      places: ["MSME-TC"],
       yearsSince: 3,
       summer: 0
     },
     {
       id: "makerspace",
-      short: "Makerspace",
+      short: "CISCO thingQbator, Delhi (Makerspace)",
       years: "2018–2019",
-      title: "Makerspace, Cisco, and DEFY",
+      title: "CISCO thingQbator, Delhi (Makerspace)",
       summary: "Managed and consulted on makerspace operations with Cisco thingQbator and Project DEFY in New Delhi.",
       details: [
         "Makerspace Manager and Consultant, Cisco thingQbator and Project DEFY, New Delhi, 2018–2019.",
@@ -180,6 +193,21 @@
       summer: 800
     },
     {
+      id: "asylum",
+      short: "Drone and VR/AR Instructor (Maker’s Asylum)",
+      years: "2022–2026",
+      title: "Drone and VR/AR Instructor (Maker’s Asylum)",
+      summary: "At Maker’s Asylum she taught a drone and AR/VR curriculum for Grades 6–12.",
+      details: [
+        "Maker’s Asylum, 2022–2026.",
+        "Drone and AR/VR curriculum for Grades 6–12."
+      ],
+      art: "asylum",
+      places: ["Maker’s Asylum"],
+      yearsSince: 11,
+      summer: 800
+    },
+    {
       id: "inventure",
       short: "Inventure",
       years: "2023–2026",
@@ -188,11 +216,10 @@
       details: [
         "Grade 5–12 makerspace serving 250+ students weekly: woodwork, CAD, plastics, 3D printing, and metalwork.",
         "Led and co-curated a hybrid D&T internship with IIT Gandhinagar Maker Bhavan for Grades 11–12 (Nov 2024 – Aug 2025).",
-        "Maker Mentor, Maker’s Asylum, 2022–2026: drone and AR/VR curriculum for Grades 6–12.",
         "Harvard Graduate School of Education: Teachers Mentoring Teachers, May 2023."
       ],
       art: "inventure",
-      places: ["Inventure Academy", "IIT Gandhinagar", "Maker’s Asylum", "XSEED Education", "EISB"],
+      places: ["Inventure Academy", "IIT Gandhinagar", "XSEED Education", "EISB"],
       yearsSince: 11,
       summer: 800
     },
@@ -319,8 +346,10 @@
       }
       const badgeMap = {
         faculty: { role: "ASST. PROFESSOR", org: "CMR · PRATAP · AXIS", year: "2015–2018" },
+        msme: { role: "GUEST FACULTY", org: "MSME-TC, NEW DELHI", year: "2018" },
         maker: { role: "MAKERSPACE LEAD", org: "CISCO & PROJECT DEFY", year: "2018–2019" },
         aes: { role: "COORDINATOR & ED", org: "AMERICAN EMBASSY SCHOOL", year: "2019–2023" },
+        asylum: { role: "DRONE · VR/AR", org: "MAKER'S ASYLUM", year: "2022–2026" },
         inventure: { role: "D&T LEAD", org: "INVENTURE · IIT-GN", year: "2023–2026" }
       };
       const meta = badgeMap[kind] || badgeMap.faculty;
@@ -360,7 +389,13 @@
       }
     }
 
-    const ROAD_WIDTH = 2020;
+    const ROAD_WIDTH = 2440;
+    jEls.track.style.width = ROAD_WIDTH + "px";
+    const roadSvg = document.getElementById("road-svg");
+    if (roadSvg) {
+      roadSvg.style.width = ROAD_WIDTH + "px";
+      roadSvg.setAttribute("viewBox", "0 0 " + ROAD_WIDTH + " 180");
+    }
 
     function centerCamera(idx) {
       const vw = jEls.viewport.clientWidth || 900;
