@@ -220,11 +220,10 @@
       details: [
         "Book chapter co-author, Routledge: Learning to Teach Design and Technology in the Secondary School (eds. Alison Hardy & Sarah Davies).",
         "Teacher Mentor, National Council for Teacher Education, February 2026 – present.",
-        "Founding Curriculum Head, Makerspace Masters Connect, April – June 2026 (21+ modules).",
         "IISc Product Design workshop (Sep 2025) & Pearson PD Academy A Level D&T grids (Dec 2025)."
       ],
       art: "book",
-      places: ["Routledge", "NCTE", "Makerspace Masters Connect", "IISc", "Pearson PD Academy"],
+      places: ["Routledge", "NCTE", "IISc", "Pearson PD Academy"],
       yearsSince: 11,
       summer: 800
     }
