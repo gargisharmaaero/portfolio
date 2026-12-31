@@ -1490,6 +1490,33 @@ button {
   font-weight: 500;
 }
 
+.journey-award {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.journey-award svg {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .journey-places {
   margin-top: 22px;
   padding-top: 16px;
@@ -1661,6 +1688,41 @@ button {
   font-size: 0.88rem;
   color: var(--ink-muted);
   line-height: 1.45;
+}
+
+.recognition-frame {
+  margin-top: 28px;
+  padding: 36px 42px;
+}
+
+.recognition-card {
+  margin-top: 18px;
+  padding: 22px 24px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.recognition-card blockquote {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.recognition-card figcaption {
+  margin-top: 14px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.recognition-card figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* ---------- Section 6: /CONTACT ---------- */
@@ -1958,6 +2020,7 @@ button {
 
   .work-frame,
   .bento-frame,
+  .recognition-frame,
   .contact-frame {
     padding: 36px 22px;
   }

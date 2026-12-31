@@ -218,6 +218,7 @@
         "Led and co-curated a hybrid D&T internship with IIT Gandhinagar Maker Bhavan for Grades 11–12 (Nov 2024 – Aug 2025).",
         "Harvard Graduate School of Education: Teachers Mentoring Teachers, May 2023."
       ],
+      award: "Mentored a student to a Cambridge High Achievement Award in Design &amp; Technology (2026).",
       art: "inventure",
       places: ["Inventure Academy", "IIT Gandhinagar", "XSEED Education", "EISB"],
       yearsSince: 11,
@@ -439,6 +440,9 @@
 
       // Render detail card
       const marksHtml = s.marks ? '<p class="journey-note">' + s.marks + "</p>" : "";
+      const awardHtml = s.award
+        ? '<p class="journey-award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5h7.6l-1.3 5.1"/><path d="M15.8 3.5 14.5 8.6"/><circle cx="12" cy="14.2" r="5.4"/><path d="M12 11.6v5.2M9.6 14.2h4.8"/></svg><span>' + s.award + "</span></p>"
+        : "";
       jEls.card.classList.remove("stage-detail-enter");
       void jEls.card.offsetWidth;
       jEls.card.classList.add("stage-detail-enter");
@@ -448,6 +452,7 @@
         "<p>" + s.summary + "</p>" +
         "<ul>" + s.details.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul>" +
         marksHtml +
+        awardHtml +
         '<div class="journey-places">' + s.places.map(function (p) { return "<span>" + p + "</span>"; }).join("") + "</div>";
     }
 
